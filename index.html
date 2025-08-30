@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>CIVICS HUKUM – Kuis Interaktif Pancasila (PG + Esai + Kolaborasi)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Garuda_Pancasila.svg" alt="Garuda Pancasila">
+    <h1>CIVICS HUKUM – Kuis Interaktif Pancasila (Gedung Sidang)</h1>
+  </header>
+
+  <div class="wrap">
+    <!-- IDENTITAS SISWA -->
+    <div class="panel">
+      <div class="row">
+        <div class="col">
+          <label>Nama Siswa</label>
+          <input id="namaSiswa" type="text" placeholder="Tuliskan nama lengkap..." />
+        </div>
+        <div class="col">
+          <label>Kelas</label>
+          <input id="kelasSiswa" type="text" placeholder="Misal: XI TKJ 1" />
+        </div>
+        <div class="col" style="display:flex;align-items:flex-end;gap:8px">
+          <button class="btn" onclick="simpanIdentitas()">Simpan Identitas</button>
+          <button class="btn ghost" onclick="resetIdentitas()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KUIS PG -->
+    <div class="panel quiz-box">
+      <div id="question-box"></div>
+      <div id="options" class="options"></div>
+      <div id="feedback"></div>
+      <div class="nav-box">
+        <button class="btn" onclick="prevQuestion()">⬅ Mundur</button>
+        <button class="btn" onclick="nextQuestion()">Maju ➡</button>
+      </div>
+      <div id="progress"><div id="bar"></div></div>
+      <img id="student" class="student" src="https://i.ibb.co/mSnZkg6/student.png" alt="Siswa SMK">
+      <div class="quiz-controls no-print" style="margin-top:10px">
+        <span class="score-pill" id="pgStat">PG: 0 benar (0 poin)</span>
+      </div>
+    </div>
+
+    <!-- LANGKAH BELAJAR -->
+    <div id="steps">
+      <h2>Langkah Belajar</h2>
+      <ol>
+        <li>Baca konteks sejarah di setiap soal.</li>
+        <li>Pikirkan alasan & bukti sebelum memilih jawaban.</li>
+        <li>Jika salah, simak <b>penjelasan tertulis</b> dan <b>ucapan</b> lalu coba lagi.</li>
+        <li>Setelah 20 PG, kerjakan <b>esai analisis</b> dan periksa umpan baliknya.</li>
+        <li>Diskusikan di <b>Kolaborasi</b> untuk mempertajam argumen.</li>
+      </ol>
+    </div>
+
+    <!-- ESAI -->
+    <div class="essay">
+      <h2>Esai Analisis (Skor 0–5 per soal)</h2>
+
+      <div data-essay="1">
+        <div class="q">E1. Analisislah faktor utama yang membuat <i>Piagam Jakarta</i> direvisi pada 18 Agustus 1945. Jelaskan dampaknya terhadap persatuan bangsa.</div>
+        <textarea id="e1"></textarea>
+        <div class="kk">Kata kunci: “tujuh kata”, “toleransi”, “persatuan”, “kompromi”, “minoritas”, “musyawarah”.</div>
+        <div class="ref"><b>Acuan singkat:</b> Revisi “tujuh kata” untuk menjaga persatuan lintas agama; kompromi demi keutuhan NKRI & toleransi.</div>
+        <div class="q">Skor: <span id="e1score" class="score-pill">0/5</span></div>
+      </div>
+
+      <div data-essay="2" style="margin-top:14px">
+        <div class="q">E2. Bandingkan gagasan <i>negara integralistik Soepomo</i> dengan demokrasi permusyawaratan dalam Pancasila. Mana yang lebih adaptif pasca-kemerdekaan?</div>
+        <textarea id="e2"></textarea>
+        <div class="kk">Kata kunci: “integralistik”, “anti-oposisi”, “musyawarah”, “mufakat”, “partisipasi”, “hak asasi”.</div>
+        <div class="ref"><b>Acuan singkat:</b> Integralistik menekankan kesatuan, berisiko menekan oposisi; demokrasi Pancasila mengutamakan musyawarah & partisipasi.</div>
+        <div class="q">Skor: <span id="e2score" class="score-pill">0/5</span></div>
+      </div>
+
+      <div data-essay="3" style="margin-top:14px">
+        <div class="q">E3. Jelaskan relevansi nilai Pancasila dalam menghadapi arus globalisasi (teknologi, budaya, ekonomi). Beri contoh konkret kebijakan/aksi warga.</div>
+        <textarea id="e3"></textarea>
+        <div class="kk">Kata kunci: “filter budaya”, “kemanusiaan”, “persatuan”, “keadilan sosial”, “kebijakan”, “etika digital”.</div>
+        <div class="ref"><b>Acuan singkat:</b> Pancasila sebagai filter & arah kebijakan; contoh: literasi digital beretika, ekonomi kerakyatan, toleransi.</div>
+        <div class="q">Skor: <span id="e3score" class="score-pill">0/5</span></div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div class="col"><button class="btn" onclick="nilaiEsai()">Nilai Otomatis Esai</button></div>
+        <div class="col"><button class="btn ghost" onclick="resetEsai()">Reset Esai</button></div>
+      </div>
+    </div>
+
+    <!-- KOLABORASI -->
+    <div class="collab">
+      <h2 style="margin:0 0 8px;text-align:center">Kolaborasi Diskusi (Lokal)</h2>
+      <div class="row">
+        <div class="col">
+          <label>Nama (untuk diskusi)</label>
+          <input id="chatName" type="text" placeholder="Gunakan nama siswa / kelompok" />
+        </div>
+        <div class="col" style="display:flex;align-items:flex-end">
+          <button class="btn ghost" onclick="gunakanNamaSiswa()">Gunakan Nama & Kelas di atas</button>
+        </div>
+      </div>
+      <div class="chat-box" id="chatBox" aria-live="polite"></div>
+      <div class="row" style="margin-top:8px">
+        <div class="col">
+          <input id="chatInput" type="text" placeholder="Tulis komentar/argumen..." />
+        </div>
+        <div class="col" style="display:flex;gap:8px">
+          <button class="btn" onclick="kirimChat()">Kirim</button>
+          <button class="btn ghost" onclick="unduhChat()">Unduh Diskusi (.txt)</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#333;margin-top:6px">
+        *Diskusi ini tersimpan sementara di memori browser perangkat ini (bukan server). Untuk kolaborasi lintas perangkat, gunakan LMS/Google Classroom/Firebase.
+      </div>
+    </div>
+
+    <!-- REKAP & CETAK -->
+    <div class="rekap">
+      <h2 style="margin:0 0 10px;text-align:center">Rekap Hasil</h2>
+      <div class="grid">
+        <div><b>Nama:</b> <span id="rNama">-</span></div>
+        <div><b>Kelas:</b> <span id="rKelas">-</span></div>
+        <div><b>PG Benar:</b> <span id="rPgBenar">0</span> dari 20 (x2)</div>
+        <div><b>Skor PG:</b> <span id="rPgSkor">0</span></div>
+        <div><b>Skor Esai:</b> <span id="rEsaiSkor">0</span> (maks 15)</div>
+        <div><b>Total Skor:</b> <span id="rTotal">0</span> / 55</div>
+        <div><b>Waktu:</b> <span id="rWaktu">-</span></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="col"><button class="btn ok" onclick="hitungRekap()">Perbarui Rekap</button></div>
+        <div class="col"><button class="btn" onclick="cetak()">Cetak Hasil (PDF)</button></div>
+        <div class="col"><button class="btn ghost" onclick="unduhJSON()">Unduh Hasil (.json)</button></div>
+      </div>
+    </div>
+
+    <div class="panel no-print" style="text-align:center;font-size:12px;opacity:.8">
+      © CIVICS HUKUM — Media pembelajaran PPKn (Pancasila) | Siswa SMK
+    </div>
+  </div>
+
+  <!-- Audio efek + TTS -->
+  <audio id="correctSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-09.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wrongSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-10.mp3" type="audio/mpeg">
+  </audio>
+
+  
+  <script defer src="scripts/app.js"></script>
+</body>
+</html>
